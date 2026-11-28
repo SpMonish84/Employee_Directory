@@ -1,0 +1,319 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+}
+
+/* ─── Layout ─── */
+
+.app-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.app-header h1 {
+  font-size: 2rem;
+  color: #1a1a2e;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ─── Add Employee Form ─── */
+
+.add-employee-form {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.add-employee-form h2 {
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  color: #1a1a2e;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #4a90e2;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-employee-form button[type='submit'] {
+  background-color: #4a90e2;
+  color: #fff;
+  margin-top: 4px;
+}
+
+.add-employee-form button[type='submit']:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+/* ─── Search Bar ─── */
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.search-bar input,
+.search-bar select {
+  flex: 1;
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #fff;
+}
+
+.search-bar input:focus,
+.search-bar select:focus {
+  border-color: #4a90e2;
+}
+
+/* ─── Employee List ─── */
+
+.employee-count {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.employee-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ─── Employee Card ─── */
+
+.employee-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  border-left: 5px solid #ccc;
+  flex-wrap: wrap;
+}
+
+.employee-card.active {
+  border-left-color: #27ae60;
+}
+
+.employee-card.inactive {
+  border-left-color: #e74c3c;
+}
+
+.employee-info {
+  flex: 1;
+  min-width: 180px;
+}
+
+.employee-info h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.employee-info .email {
+  font-size: 0.88rem;
+  color: #555;
+}
+
+.employee-info .department {
+  font-size: 0.88rem;
+  color: #777;
+  margin-top: 2px;
+}
+
+.employee-info .created-at {
+  font-size: 0.8rem;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+.employee-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.badge-active {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.badge-inactive {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.employee-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-toggle {
+  background-color: #f0ad4e;
+  color: #fff;
+}
+
+.btn-toggle:hover:not(:disabled) {
+  background-color: #ec971f;
+}
+
+.btn-edit {
+  background-color: #5bc0de;
+  color: #fff;
+}
+
+.btn-edit:hover {
+  background-color: #31b0d5;
+}
+
+.btn-delete {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background-color: #c0392b;
+}
+
+/* ─── Modal ─── */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 10px;
+  padding: 28px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modal-box h2 {
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+  color: #1a1a2e;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.modal-actions button[type='submit'] {
+  background-color: #4a90e2;
+  color: #fff;
+}
+
+.modal-actions button[type='submit']:hover:not(:disabled) {
+  background-color: #357abd;
+}
+
+.cancel-btn {
+  background-color: #ccc;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background-color: #bbb;
+}
+
+/* ─── Status Text ─── */
+
+.error-message {
+  color: #e74c3c;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.success-message {
+  color: #27ae60;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+.loading-text {
+  text-align: center;
+  color: #777;
+  margin-top: 24px;
+}
+
+.empty-text {
+  text-align: center;
+  color: #aaa;
+  margin-top: 24px;
+}
